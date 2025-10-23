@@ -5,6 +5,8 @@ import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import { IoIosHelpCircleOutline } from "react-icons/io";
 import { CiSettings } from "react-icons/ci";
 import SideBarContent from "./SideBarContent";
+console.log("hello i sidebar");
+
 const sideBarItems = [
   {
     id: 1,
@@ -31,12 +33,16 @@ const sideBarItems = [
     path: "/projects",
   },
 ];
-export default function SideBar({setIsOpen,isOpen}) {
-  
+export default function SideBar({ setIsOpen, isOpen }) {
+  console.log({ isOpen });
+
   return (
     <div
-      className={`flex-col  h-full border-r-1 border-gray-300 flex  fixed top-0 left-0 ${
-        isOpen ? "w-60" : "w-15"}`} >
+      className={`flex-col  h-full border-r-2   border-gray-300 flex  fixed top-0 left-0 
+      ${isOpen ? "w-60" : "w-16"}
+    md:${isOpen ? "w-10" : "w-16"}
+    lg:${isOpen ? "w-5" : "w-16"}`}
+    >
       {/* logo */}
       <div className="  pb-4  m-4  flex flex-row justify-between  ">
         {isOpen && (
@@ -47,7 +53,7 @@ export default function SideBar({setIsOpen,isOpen}) {
         <button
           onClick={() => setIsOpen(!isOpen)}
           aria-label={isOpen ? "Collapse sidebar" : "Expand sidebar"}
-          className=" has-hover:bg-blue-50 p-2 rounded-full ."
+          className=" has-hover:bg-blue-50  p-2 rounded-full dark:hover:bg-cyan-950 "
         >
           {isOpen ? <FaChevronLeft /> : <FaChevronRight />}
         </button>
@@ -58,20 +64,24 @@ export default function SideBar({setIsOpen,isOpen}) {
           <SideBarContent item={item} open={isOpen} />
         ))}
       {/* setting */}
-        <div className={` m-4  pt-4 gap-3 border-t-1 border-gray-300  mt-auto flex flex-col justify-center ${!isOpen ? "items-center":""} `}>
-          <h4>
-            <Link className=" cursor-pointer  flex space-x-1 ">
-              <CiSettings size={25}/>
-              {isOpen && <h1>Setting</h1>}
-            </Link>
-          </h4>
-          <h4>
-            <Link className="cursor-pointer  flex   space-x-1 ">
-              <IoIosHelpCircleOutline size={25} />
-              {isOpen && <h1>Get Help</h1>}
-            </Link>
-          </h4>
-        </div>
+      <div
+        className={` m-4  pt-4 gap-3 border-t-2 border-gray-300  mt-auto flex flex-col justify-center ${
+          !isOpen ? "items-center" : ""
+        } `}
+      >
+        <h4>
+          <Link className=" cursor-pointer  flex space-x-2 ">
+            <CiSettings size={25} />
+            {isOpen && <h1>Setting</h1>}
+          </Link>
+        </h4>
+        <h4>
+          <Link className="cursor-pointer  flex   space-x-2 ">
+            <IoIosHelpCircleOutline size={25} />
+            {isOpen && <h1>Get Help</h1>}
+          </Link>
+        </h4>
+      </div>
     </div>
   );
 }

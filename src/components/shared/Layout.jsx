@@ -3,19 +3,27 @@ import { useState } from "react";
 import { Outlet } from "react-router-dom";
 import Header from "../common/Header";
 import SideBar from "../common/sidebar/SideBar";
-import { ThemeProvider } from "../ui/ThemeProvider";
-export default function Layout() {
-  const [isOpen,setIsOpen]=useState(true)
+import { ThemeProvider } from "../../contexts/ThemeProvider";
+import AppProviders from "@/contexts/AppProviders";
+import { useSidebar } from "@/contexts/SideBarContext";
+function LayoutContent() {
+  const { isOpen, setIsOpen } = useSidebar(); 
+
   return (
-    <ThemeProvider  defaultTheme="light" storageKey="vite-ui-theme">
     <div className="">
       <SideBar setIsOpen={setIsOpen} isOpen={isOpen} />
-
-      <div className={`flex flex-col  ${isOpen ? "ps-[240px]":"ps-[60px]"}`}>
-        <Header  />
+      <div className={`flex flex-col ${isOpen ? "ps-60" : "ps-[60px]"}`}>
+        <Header />
         <Outlet />
       </div>
     </div>
-    </ThemeProvider>
+  );
+}
+
+export default function Layout() {
+  return (
+    <AppProviders>
+      <LayoutContent /> 
+    </AppProviders>
   );
 }

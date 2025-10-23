@@ -1,6 +1,16 @@
 import React, { useEffect, useState } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
-import { LogOut, Moon, Settings, User, Sun, Search, SunDim, SunIcon, MoonIcon } from "lucide-react";
+import {
+  LogOut,
+  Moon,
+  Settings,
+  User,
+  Sun,
+  Search,
+  SunDim,
+  SunIcon,
+  MoonIcon,
+} from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -11,7 +21,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { fetchUsers } from "@/api";
 import { Button } from "../ui/button";
-import { useTheme } from "../ui/ThemeProvider";
+import { useTheme } from "../../contexts/ThemeProvider";
 export default function Header() {
   const [users, setUsers] = useState([]);
 
@@ -22,7 +32,7 @@ export default function Header() {
       try {
         const data = await fetchUsers();
         setUsers(data);
-        console.log(data);
+        
       } catch (error) {
         console.error("Error fetching users:", error);
       }
@@ -31,12 +41,12 @@ export default function Header() {
     getUser();
   }, []);
 
-  console.log(theme)
+  
 
   return (
     <>
-      <div className=" flex p-6 w-full m-auto  items-center shadow-xs  h-16  border-b-2 border-gray-300 ">
-        <div className="w-xs flex gap-1 items-center  bg-gray-200 border-gray-500 rounded px-5 py-1">
+      <div className=" flex p-6 w-full m-auto  items-center shadow-xs  h-16  ">
+        <div className="w-4xl rounded-3xl  flex gap-1 items-center  bg-gray-200 border-gray-500  px-5 py-2">
           <Search color="black" size={20} className="cursor-pointer" />
           <input
             className="focus:border-white bg-inherit focus:outline-0 me-auto w-full dark:text-black"
@@ -55,15 +65,11 @@ export default function Header() {
             size="icon"
             variant="outline"
             onClick={() => {
-              console.log(theme)
+              console.log(theme);
               setTheme(theme === "dark" ? "light" : "dark");
             }}
           >
-            {theme === "dark" ? (
-              <MoonIcon/>
-            ) : (
-              <SunIcon/>
-            )}
+            {theme === "dark" ? <MoonIcon /> : <SunIcon />}
             <span className="sr-only">Theme Button</span>
           </Button>
 
@@ -72,9 +78,13 @@ export default function Header() {
             <DropdownMenuTrigger>
               <Avatar className="cursor-pointer">
                 <AvatarImage src={users[1]?.picture.thumbnail} />
+
                 <AvatarFallback>CN</AvatarFallback>
               </Avatar>
             </DropdownMenuTrigger>
+            <p>
+              | {users[1]?.name.first} {users[1]?.name.last}
+            </p>
             <DropdownMenuContent sideOffset={10}>
               <DropdownMenuLabel>
                 <div className="flex  gap-2  ">

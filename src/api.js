@@ -9,3 +9,14 @@ export const fetchUsers= async ()=>{
     }
 } 
 
+export const fetchTasksData= async ()=>{
+    try{
+        const res=await axios.get("https://jsonplaceholder.typicode.com/todos");
+return(res.data)
+    }catch(error){
+         console.error("Error", error.message);
+         return [];
+
+    }
+}
+
